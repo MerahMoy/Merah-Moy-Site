@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merah Moy Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    background-color: #1a0d06; /* بني داكن جداً كخلفية افتراضية */
+    overflow-x: hidden;
+  }
+
+  body.lang-ar {
+    font-family: 'Amiri', 'Trebuchet MS', serif;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  /* ---------- HOME PAGE ---------- */
+  #page-home {
+    background: linear-gradient(135deg, #40101d, #2b1404, #5c4314, #2b1404, #40101d);
+    background-size: 400% 400%;
+    animation: colorShift 24s ease-in-out infinite;
+  }
+
+  @keyframes colorShift {
+    0%   { background-position: 0% 50%; }
+    25%  { background-position: 50% 100%; }
+    50%  { background-position: 100% 50%; }
+    75%  { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  #page-home h1 {
+    font-family: 'Playfair Display', 'Amiri', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 3rem;
+    letter-spacing: 1px;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.6);
+    margin-bottom: 50px;
+  }
+
+  body.lang-ar #page-home h1 {
+    font-family: 'Amiri', serif;
+    font-style: normal;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  /* ---------- IMAGE BUTTONS STYLE ---------- */
+  .btn-img {
+    display: inline-block;
+    max-width: 200px;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
+  }
+
+  .btn-img:hover {
+    transform: translateY(-5px) scale(1.03);
+    filter: brightness(1.1) drop-shadow(0 8px 15px rgba(120, 45, 2, 0.5));
+  }
+
+  .btn-img:active {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(0.95) drop-shadow(0 3px 8px rgba(120, 45, 2, 0.3));
+  }
+
+  /* ---------- PROFESSIONAL BUTTONS STYLE ---------- */
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c2e02 0%, #a0430b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 16px 45px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(124, 46, 2, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #963803 0%, #b84f0f 100%);
+    box-shadow: 0 8px 25px rgba(124, 46, 2, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* ---------- LANGUAGE SWITCHER ---------- */
+  .top-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+  }
+
+  body.lang-ar .top-controls {
+    right: auto;
+    left: 20px;
+    flex-direction: row-reverse;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 8px;
+  }
+
+  .lang-btn {
+    background-color: rgba(0,0,0,0.5);
+    color: #fff6ec;
+    border: 2px solid rgba(255,246,236,0.2);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:hover {
+    background-color: rgba(0,0,0,0.7);
+    transform: translateY(-2px);
+  }
+
+  .lang-btn.selected {
+    background: linear-gradient(135deg, #7c2e02 0%, #a0430b 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(124, 46, 2, 0.3);
+  }
+
+  .mini-game-top-btn {
+    background: linear-gradient(135deg, #5c3a1e, #3a2210);
+    border: 1px solid #8e681c;
+    color: #ffffff;
+    padding: 9px 22px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(58, 34, 16, 0.4);
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .mini-game-top-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(142, 104, 28, 0.4);
+    background: linear-gradient(135deg, #734c2a, #4a2d17);
+  }
+
+  /* ---------- FOOTER WITH LOGO ---------- */
+  footer {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .footer-logo {
+    height: 20px;
+    width: auto;
+    vertical-align: middle;
+    display: inline-block;
+  }
+
+  /* ---------- COMING SOON PAGES ---------- */
+  .coming-soon-page {
+    background-color: #2b1404;
+  }
+
+  .coming-soon-page h1 {
+    font-family: 'Playfair Display', 'Amiri', serif;
+    font-style: italic;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  body.lang-ar .coming-soon-page h1 {
+    font-family: 'Amiri', serif;
+    font-style: normal;
+  }
+
+  .loading-gif {
+    height: 52px;
+    width: auto;
+    vertical-align: middle;
+    margin-top: 6px;
+  }
+
+  .back-link {
+    margin-top: 40px;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7c2e02 0%, #a0430b 100%);
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 4px 15px rgba(124, 46, 2, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .back-link:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #963803 0%, #b84f0f 100%);
+    box-shadow: 0 6px 20px rgba(124, 46, 2, 0.5);
+  }
+
+  /* ---------- INFO PAGE ---------- */
+  #page-info {
+    background: linear-gradient(160deg, #1c0f06 0%, #3a2210 45%, #503118 100%);
+  }
+
+  .card {
+    max-width: 640px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 246, 236, 0.15);
+    border-radius: 24px;
+    padding: 45px 35px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  }
+
+  .elegant-title {
+    font-family: 'Playfair Display', 'Amiri', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2.4rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 30px;
+    color: #fff6ec;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+
+  body.lang-ar .elegant-title {
+    font-family: 'Amiri', serif;
+    font-style: normal;
+  }
+
+  #page-info p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #ebd7c0;
+  }
+
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .donate-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c2e02 0%, #a0430b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 14px 38px;
+    border-radius: 25px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(124, 46, 2, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .donate-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #963803 0%, #b84f0f 100%);
+    box-shadow: 0 8px 20px rgba(124, 46, 2, 0.5);
+  }
+
+  .itch-btn {
+    background: linear-gradient(135deg, #3a2210 0%, #503118 100%);
+    box-shadow: 0 4px 15px rgba(58, 34, 16, 0.3);
+    border: 1px solid rgba(142, 104, 28, 0.3);
+  }
+
+  .itch-btn:hover {
+    background: linear-gradient(135deg, #4d2e16 0%, #633e1f 100%);
+    box-shadow: 0 8px 20px rgba(58, 34, 16, 0.5);
+  }
+
+  .info-back-link {
+    display: block;
+    margin-top: 30px;
+    color: #ebd7c0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    opacity: 0.8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+  }
+
+  .info-back-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  /* ---------- MINI GAME PAGE ---------- */
+  #page-minigame {
+    background: linear-gradient(to bottom, #140a04, #261205, #0c0502);
+    padding: 20px 10px;
+    perspective: 1000px; /* يعطي عمق ثلاثي الأبعاد للتأثير البصري الملتوي */
+  }
+
+  .game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 15px;
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .game-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .worm-info-btn {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #421e05, #230d01);
+    border: 1px solid #a0430b;
+    color: #ffd2a0;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .worm-info-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #612d09, #361502);
+    box-shadow: 0 6px 14px rgba(160, 67, 11, 0.4);
+    color: #ffffff;
+  }
+
+  .game-score {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #f39c12;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+  }
+
+  .game-exit-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(142, 104, 28, 0.4);
+    color: #fff6ec;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .game-exit-btn:hover {
+    background: rgba(142, 104, 28, 0.2);
+    border-color: #8e681c;
+  }
+
+  .canvas-wrapper {
+    overflow-x: auto;
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: all 0.1s ease;
+  }
+
+  #gameCanvas {
+    border: 4px solid #8e681c;
+    border-radius: 12px;
+    background-color: #0f0703;
+    box-shadow: 0 10px 35px rgba(142, 104, 28, 0.2);
+    max-width: 100%;
+    height: auto;
+    touch-action: none;
+    transform-origin: center center;
+    transition: transform 0.15s ease-out;
+  }
+
+  /* ---------- HORRIFIC GLITCH & ZOOM ANIMATION ---------- */
+  @keyframes visualGlitch {
+    0% {
+      clip-path: inset(10% 0 30% 0);
+      transform: skew(1deg) scale(1.1) rotate(0.5deg);
+      filter: hue-rotate(20deg) saturate(1.5) contrast(1.2);
+    }
+    15% {
+      clip-path: inset(80% 0 5% 0);
+      transform: skew(-4deg) scale(1.3) translate(-8px, 4px) rotate(-1deg);
+      filter: hue-rotate(90deg) invert(0.2) saturate(2);
+    }
+    30% {
+      clip-path: inset(5% 0 85% 0);
+      transform: skew(6deg) scale(1.5) translate(10px, -5px) rotate(2deg);
+      filter: hue-rotate(180deg) contrast(2);
+    }
+    45% {
+      clip-path: inset(45% 0 15% 0);
+      transform: skew(-8deg) scale(1.8) translate(-15px, 8px) rotate(-3deg);
+      filter: hue-rotate(240deg) invert(0.4) saturate(3);
+    }
+    60% {
+      clip-path: inset(25% 0 55% 0);
+      transform: skew(12deg) scale(2.2) translate(18px, -10px) rotate(4deg);
+      filter: hue-rotate(300deg) contrast(2.5) brightness(1.2);
+    }
+    75% {
+      clip-path: inset(70% 0 10% 0);
+      transform: skew(-15deg) scale(2.6) translate(-25px, 15px) rotate(-5deg);
+      filter: hue-rotate(360deg) saturate(4) contrast(3);
+    }
+    90% {
+      clip-path: inset(1% 0 90% 0);
+      transform: skew(20deg) scale(3.2) translate(30px, -20px) rotate(8deg);
+      filter: hue-rotate(420deg) invert(0.8) contrast(4);
+    }
+    100% {
+      clip-path: inset(0% 0 0% 0);
+      transform: skew(-25deg) scale(4.0) translate(-40px, 25px) rotate(-12deg);
+      filter: hue-rotate(540deg) saturate(10) contrast(5) brightness(0.1);
+    }
+  }
+
+  /* تطبق هذه الكلاسات أثناء آخر ثانيتين من الفوز لتفعيل الغليتش والزوم والتشويه */
+  .glitch-active {
+    animation: visualGlitch 0.25s infinite alternate-reverse;
+    border-color: #ff0055 !important;
+    box-shadow: 0 0 50px rgba(255, 0, 85, 0.8) !important;
+  }
+
+  /* اهتزاز لكامل جسم اللعبة لمزيد من التأثير */
+  @keyframes bodyQuake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-3px, 2px); }
+    30% { transform: translate(3px, -2px); }
+    50% { transform: translate(-4px, -1px); }
+    70% { transform: translate(4px, 3px); }
+    90% { transform: translate(-2px, -3px); }
+  }
+
+  .quake-active {
+    animation: bodyQuake 0.08s infinite;
+  }
+
+  /* ---------- MOBILE CONTROLS ---------- */
+  .mobile-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .control-btn {
+    background: linear-gradient(135deg, #503118, #341e0e);
+    border: 1px solid rgba(142, 104, 28, 0.3);
+    border-radius: 14px;
+    width: 65px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(52, 30, 14, 0.5);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .control-btn:active {
+    transform: scale(0.92);
+    background: linear-gradient(135deg, #341e0e, #1c0f06);
+  }
+
+  .control-btn.jump-btn {
+    background: linear-gradient(135deg, #a0430b, #7c2e02);
+    box-shadow: 0 4px 10px rgba(124, 46, 2, 0.5);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .control-btn.reset-btn {
+    background: linear-gradient(135deg, #5a1419, #a81c25);
+    box-shadow: 0 4px 10px rgba(168, 28, 37, 0.4);
+    border: none;
+  }
+
+  .control-btn svg {
+    fill: none;
+    stroke: #fff6ec;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* وسام الفوز */
+  .win-badge {
+    margin-top: 15px;
+    background: linear-gradient(135deg, #f59e0b, #a0430b);
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 8px 24px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.5);
+    animation: bounce 1.5s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HOME PAGE ================= -->
+  <div id="page-home" class="page active">
+    <div class="top-controls">
+      <div class="lang-switch">
+        <button class="lang-btn selected" id="lang-en-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="lang-ar-btn" onclick="setLang('ar')">عربي</button>
+      </div>
+      <button class="mini-game-top-btn" onclick="openMiniGame()">Mini game</button>
+    </div>
+
+    <h1 data-en="WELCOME TO MERAH MOY SITE" data-ar="مرحباً بكم في موقع مراح موي">WELCOME TO MERAH MOY SITE</h1>
+
+    <div class="menu">
+      <img class="btn-img" src="CharactersBtn.png" alt="Characters Button" onclick="showPage('page-characters')">
+      <img class="btn-img" src="GamesBtn.png" alt="Games Button" onclick="showPage('page-games')">
+      <img class="btn-img" src="InfoBtn.png" alt="Info Button" onclick="showPage('page-info')">
+    </div>
+
+    <footer>
+      Merah Moy &copy; 
+      <img class="footer-logo" src="MerahMoyIncLogo.png" alt="Merah Moy Inc Logo"> 
+      2020-2026
+    </footer>
+  </div>
+
+  <!-- ================= CHARACTERS PAGE ================= -->
+  <div id="page-characters" class="page coming-soon-page">
+    <h1>
+      <span data-en="Coming Soon..." data-ar="قريباً...">Coming Soon...</span>
+      <img class="loading-gif" src="LoadingSoon.gif" alt="Loading...">
+    </h1>
+    <button class="back-link" data-en="← Back to Home" data-ar="→ العودة للرئيسية" onclick="showPage('page-home')">&larr; Back to Home</button>
+  </div>
+
+  <!-- ================= GAMES PAGE ================= -->
+  <div id="page-games" class="page coming-soon-page">
+    <h1>
+      <span data-en="Coming Soon..." data-ar="قريباً...">Coming Soon...</span>
+      <img class="loading-gif" src="LoadingSoon.gif" alt="Loading...">
+    </h1>
+    <button class="back-link" data-en="← Back to Home" data-ar="→ العودة للرئيسية" onclick="showPage('page-home')">&larr; Back to Home</button>
+  </div>
+
+  <!-- ================= INFO PAGE ================= -->
+  <div id="page-info" class="page">
+    <div class="card">
+      <h1 class="elegant-title" data-en="About Me" data-ar="من أنا">About Me</h1>
+      <p data-en="My name is Merah Moy, and I am a game developer from Algeria. This website serves as the central place for my work, projects, characters, and development progress. It is not a company website, and it is not intended to present polished marketing material. It simply reflects what I am building and the direction I want to take as a creator."
+         data-ar="اسمي مراح موي (Merah Moy)، وأنا مطور ألعاب من الجزائر. يمثل هذا الموقع المكان المركزي لأعمالي، مشاريعي، شخصياتي، وتقدم التطوير الخاص بي. إنه ليس موقعاً لشركة، ولا يهدف إلى تقديم مواد تسويقية ملمعة ومثالية. إنه ببساطة يعكس ما أقوم ببنائه والاتجاه الذي أريد اتخاذه كصانع ومبتكر.">
+         My name is Merah Moy, and I am a game developer from Algeria. This website serves as the central place for my work, projects, characters, and development progress. It is not a company website, and it is not intended to present polished marketing material. It simply reflects what I am building and the direction I want to take as a creator.
+      </p>
+      <div class="link-row">
+        <a class="donate-btn" href="https://ko-fi.com/merahmoy" target="_blank" rel="noopener noreferrer" data-en="Donate Me" data-ar="ادعمني">Donate Me</a>
+        <a class="donate-btn itch-btn" href="https://merah-moy.itch.io/" target="_blank" rel="noopener noreferrer" data-en="Itch.io Page" data-ar="صفحة Itch.io">Itch.io Page</a>
+      </div>
+      <button class="info-back-link" data-en="← Back to Home" data-ar="→ العودة للرئيسية" onclick="showPage('page-home')">&larr; Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ================= MINI GAME PAGE ================= -->
+  <div id="page-minigame" class="page">
+    <div class="game-container">
+      <div class="game-header">
+        <div class="game-header-left">
+          <button class="game-exit-btn" onclick="showPage('page-home')">✕</button>
+          <a class="worm-info-btn" href="https://merahmoy.neocities.org/Characters/CW" target="_blank" rel="noopener noreferrer" data-en="More Info about this worm" data-ar="معلومات أكثر عن هذه الدودة">More Info about this worm</a>
+        </div>
+        <div class="game-score" id="scoreDisplay">📚 0 / 8</div>
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="gameCanvas" width="1100" height="350"></canvas>
+      </div>
+
+      <!-- أزرار التحكم عبر الهاتف -->
+      <div class="mobile-controls">
+        <button class="control-btn" id="btnLeft">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="control-btn jump-btn" id="btnJump">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+        <button class="control-btn" id="btnRight">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="control-btn reset-btn" id="btnReset">
+          <span style="font-size: 1.4rem;">🔄</span>
+        </button>
+      </div>
+
+      <div class="win-badge" id="winBadge" style="display: none;">🏆</div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- SITE PAGE CONTROLS ---------- */
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(function (page) {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+
+      if (pageId !== 'page-minigame') {
+        stopGame();
+      }
+    }
+
+    function setLang(lang) {
+      const body = document.body;
+      const html = document.getElementById('htmlRoot');
+
+      if (lang === 'ar') {
+        body.classList.add('lang-ar');
+        html.setAttribute('lang', 'ar');
+        html.setAttribute('dir', 'rtl');
+        document.getElementById('lang-ar-btn').classList.add('selected');
+        document.getElementById('lang-en-btn').classList.remove('selected');
+      } else {
+        body.classList.remove('lang-ar');
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        document.getElementById('lang-en-btn').classList.add('selected');
+        document.getElementById('lang-ar-btn').classList.remove('selected');
+      }
+
+      document.querySelectorAll('[data-en]').forEach(function (el) {
+        const text = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+        if (text !== null) {
+          el.textContent = text;
+        }
+      });
+    }
+
+    /* ---------- MINI GAME ENGINE ---------- */
+    let canvas, ctx;
+    let gameIntervalId = null;
+    let score = 0;
+    let gameWon = false;
+    let particles = [];
+    let isSecretLevel = false;
+    let autoWinTimer = 0; // مؤقت الاحتفال والتشوه قبل الخروج
+    let mobileControlsInitialized = false; // لضمان تهيئة الأزرار مرة واحدة فقط
+
+    // توليد مواقع ثابتة وموزعة بشكل دائم لخلفية المكتبة
+    const staticLibraryDecor = {
+      shelves: [
+        { y: 90, height: 10 },
+        { y: 180, height: 10 }
+      ],
+      books: []
+    };
+
+    function generateStaticDecor() {
+      staticLibraryDecor.books = [];
+      const shelfYCoords = [90, 180];
+      shelfYCoords.forEach(shelfY => {
+        let startX = 20;
+        while (startX < 1080) {
+          const hasBook = (startX * 17 + shelfY * 3) % 100 > 15;
+          if (hasBook) {
+            const bookW = 6 + ((startX * 7) % 8);
+            const bookH = 18 + ((startX * 13) % 15);
+            const colorIndex = (startX + shelfY) % 5;
+            const colorHues = [20, 30, 40, 350, 15];
+            const hue = colorHues[colorIndex];
+            staticLibraryDecor.books.push({
+              x: startX,
+              y: shelfY - bookH,
+              w: bookW,
+              h: bookH,
+              hue: hue
+            });
+            startX += bookW + 2;
+          } else {
+            startX += 15 + ((startX * 5) % 20);
+          }
+        }
+      });
+    }
+    generateStaticDecor();
+
+    const mobileInput = {
+      left: false,
+      right: false
+    };
+
+    const state = {
+      player: { x: 50, y: 180, vx: 0, vy: 0, jumping: false, width: 40, height: 40, direction: 1 },
+      books: [],
+      computer: { x: 980, y: 220 },
+      platforms: [
+        { x: 0, y: 280, width: 1100, height: 15 },
+        { x: 250, y: 210, width: 120, height: 12 },
+        { x: 530, y: 170, width: 120, height: 12 },
+        { x: 810, y: 210, width: 120, height: 12 }
+      ],
+      keys: {},
+      gravity: 0.5,
+      jumpPower: -11,
+      moveSpeed: 5,
+      time: 0
+    };
+
+    function generateNormalBooks() {
+      state.books = [
+        { x: 150, y: 240, collected: false },
+        { x: 280, y: 170, collected: false },
+        { x: 420, y: 240, collected: false },
+        { x: 560, y: 130, collected: false },
+        { x: 700, y: 240, collected: false },
+        { x: 840, y: 170, collected: false },
+        { x: 300, y: 240, collected: false },
+        { x: 680, y: 130, collected: false }
+      ];
+    }
+
+    function generateSecretBooks() {
+      state.books = [];
+      for (let i = 0; i < 100; i++) {
+        let bx, by;
+        const segment = i % 5;
+        if (segment === 0) {
+          bx = 80 + (i * 9.5) % 950;
+          by = 245;
+        } else if (segment === 1) {
+          bx = 255 + (i * 12) % 110;
+          by = 175;
+        } else if (segment === 2) {
+          bx = 535 + (i * 12) % 110;
+          by = 135;
+        } else if (segment === 3) {
+          bx = 815 + (i * 12) % 110;
+          by = 175;
+        } else {
+          bx = 100 + (i * 10) % 900;
+          by = 90 + (i * 13) % 120;
+        }
+        state.books.push({ x: bx, y: by, collected: false });
+      }
+    }
+
+    function openMiniGame() {
+      showPage('page-minigame');
+      initGame();
+    }
+
+    function initGame() {
+      canvas = document.getElementById('gameCanvas');
+      ctx = canvas.getContext('2d');
+      resetGame();
+
+      // تسجيل أحداث لوحة المفاتيح
+      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('keyup', handleKeyUp);
+
+      // تهيئة الأزرار وتأكيد عدم تكرارها
+      if (!mobileControlsInitialized) {
+        setupContinuousButton('btnLeft', 'left');
+        setupContinuousButton('btnRight', 'right');
+        setupTapButton('btnJump', jump);
+        document.getElementById('btnReset').addEventListener('click', resetGame);
+        mobileControlsInitialized = true;
+      }
+
+      if (!gameIntervalId) {
+        function gameLoop() {
+          // فحص آمن: إذا تغيرت الصفحة النشطة نتوقف تماماً عن إرسال الفريمات
+          if (!document.getElementById('page-minigame').classList.contains('active')) {
+            gameIntervalId = null;
+            return;
+          }
+          
+          state.time += 0.016;
+          updateGame();
+          
+          // تأكيد إضافي بعد التحديث (في حال قام التحديث بتغيير الصفحة)
+          if (document.getElementById('page-minigame').classList.contains('active')) {
+            drawGame();
+            gameIntervalId = requestAnimationFrame(gameLoop);
+          } else {
+            gameIntervalId = null;
+          }
+        }
+        gameLoop();
+      }
+    }
+
+    function stopGame() {
+      if (gameIntervalId) {
+        cancelAnimationFrame(gameIntervalId);
+        gameIntervalId = null;
+      }
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+    }
+
+    function setupContinuousButton(id, directionKey) {
+      const btn = document.getElementById(id);
+
+      const startAction = (e) => {
+        e.preventDefault();
+        if (gameWon) return;
+        mobileInput[directionKey] = true;
+      };
+
+      const stopAction = (e) => {
+        e.preventDefault();
+        mobileInput[directionKey] = false;
+      };
+
+      btn.addEventListener('touchstart', startAction, { passive: false });
+      btn.addEventListener('touchend', stopAction, { passive: false });
+      btn.addEventListener('touchcancel', stopAction, { passive: false });
+
+      btn.addEventListener('mousedown', startAction);
+      btn.addEventListener('mouseup', stopAction);
+      btn.addEventListener('mouseleave', stopAction);
+    }
+
+    function setupTapButton(id, action) {
+      const btn = document.getElementById(id);
+      
+      btn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        if (gameWon) return;
+        action();
+      }, { passive: false });
+
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (gameWon) return;
+        action();
+      });
+    }
+
+    function handleKeyDown(e) {
+      if (gameWon) return;
+      state.keys[e.key] = true;
+      if (e.key === ' ' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        jump();
+      }
+    }
+
+    function handleKeyUp(e) {
+      state.keys[e.key] = false;
+    }
+
+    function jump() {
+      if (!state.player.jumping) {
+        state.player.vy = state.jumpPower;
+        state.player.jumping = true;
+      }
+    }
+
+    function createCelebrationParticles(x, y, count = 40) {
+      const colors = ['#f39c12', '#d45910', '#fff6ec', '#ffae19', '#e67e22', '#b8892a'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 8,
+          vy: (Math.random() - 0.6) * 10 - 3,
+          size: Math.random() * 5 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.01 + 0.008
+        });
+      }
+    }
+
+    function updateGame() {
+      const player = state.player;
+
+      // عند الفوز: تقفز الدودة وتحدث تأثيرات الغليتش التلقائي
+      if (gameWon) {
+        player.vx = 0;
+        player.vy += state.gravity;
+        player.x += player.vx;
+        player.y += player.vy;
+
+        state.platforms.forEach(platform => {
+          if (player.x + player.width > platform.x &&
+              player.x < platform.x + platform.width &&
+              player.y + player.height >= platform.y &&
+              player.y + player.height <= platform.y + platform.height + 12 &&
+              player.vy >= 0) {
+            player.y = platform.y - player.height;
+            player.vy = state.jumpPower - 1.5; // قفزات عالية للاحتفال
+            player.jumping = true;
+            createCelebrationParticles(player.x + 20, player.y + 35, 10);
+          }
+        });
+
+        autoWinTimer++;
+
+        // بعد مرور ثانيتين من الفوز يبدأ الغليتش والتشوه
+        if (autoWinTimer === 120) {
+          document.getElementById('gameCanvas').classList.add('glitch-active');
+          document.getElementById('page-minigame').classList.add('quake-active');
+          document.getElementById('scoreDisplay').textContent = "⚠️ SYSTEM ERROR: GLITCH ⚠️";
+          document.getElementById('scoreDisplay').style.color = '#ff0055';
+        }
+
+        if (autoWinTimer > 120) {
+          createCelebrationParticles(Math.random() * 1100, Math.random() * 350, 2);
+        }
+
+        // بعد اكتمال الـ 4 ثوانٍ، نخرج بسلام
+        if (autoWinTimer > 240) {
+          document.getElementById('gameCanvas').classList.remove('glitch-active');
+          document.getElementById('page-minigame').classList.remove('quake-active');
+          resetGame();
+          showPage('page-home');
+        }
+
+        updateParticles();
+        return; 
+      }
+
+      // تحركات الدودة العادية
+      const goLeft = state.keys['ArrowLeft'] || state.keys['a'] || state.keys['A'] || mobileInput.left;
+      const goRight = state.keys['ArrowRight'] || state.keys['d'] || state.keys['D'] || mobileInput.right;
+
+      if (goLeft) {
+        player.vx = -state.moveSpeed;
+        player.direction = -1;
+      } else if (goRight) {
+        player.vx = state.moveSpeed;
+        player.direction = 1;
+      } else {
+        player.vx = 0;
+      }
+
+      player.vy += state.gravity;
+      player.x += player.vx;
+      player.y += player.vy;
+
+      if (player.x < 0) player.x = 0;
+      if (player.x > 1060) player.x = 1060;
+
+      state.platforms.forEach(platform => {
+        if (player.x + player.width > platform.x &&
+            player.x < platform.x + platform.width &&
+            player.y + player.height >= platform.y &&
+            player.y + player.height <= platform.y + platform.height + 12 &&
+            player.vy >= 0) {
+          player.y = platform.y - player.height;
+          player.vy = 0;
+          player.jumping = false;
+        }
+      });
+
+      state.books.forEach(book => {
+        if (!book.collected &&
+            Math.abs(player.x + 20 - book.x - 10) < 32 &&
+            Math.abs(player.y + 20 - book.y - 12) < 32) {
+          book.collected = true;
+          score++;
+          
+          if (isSecretLevel) {
+            document.getElementById('scoreDisplay').textContent = `🌟 Secret: ${score} / 100`;
+          } else {
+            document.getElementById('scoreDisplay').textContent = `📚 ${score} / 8`;
+          }
+        }
+      });
+
+      if (!isSecretLevel) {
+        const allBooks = state.books.every(b => b.collected);
+        if (allBooks &&
+            Math.abs(player.x + 20 - state.computer.x - 25) < 50 &&
+            Math.abs(player.y + 20 - state.computer.y - 20) < 50) {
+          
+          isSecretLevel = true;
+          score = 0;
+          document.getElementById('scoreDisplay').textContent = `🌟 Secret: 0 / 100`;
+          document.getElementById('scoreDisplay').style.color = '#f1c40f';
+          createCelebrationParticles(state.computer.x + 25, state.computer.y + 18, 50);
+          generateSecretBooks();
+        }
+      } else {
+        const allSecretBooks = state.books.every(b => b.collected);
+        if (allSecretBooks && !gameWon) {
+          gameWon = true;
+          autoWinTimer = 0;
+          document.getElementById('winBadge').style.display = 'block';
+          document.getElementById('winBadge').textContent = '🏆 Perfect!';
+          createCelebrationParticles(player.x + 20, player.y + 20, 80);
+        }
+      }
+
+      updateParticles();
+    }
+
+    function updateParticles() {
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.1;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+        }
+      });
+    }
+
+    function drawGame() {
+      const time = state.time;
+      
+      ctx.save();
+
+      if (gameWon && autoWinTimer > 120) {
+        const shiftX = (Math.random() - 0.5) * 20;
+        const shiftY = (Math.random() - 0.5) * 20;
+        ctx.translate(shiftX, shiftY);
+      }
+      
+      const bgGradient = ctx.createLinearGradient(0, 0, 0, 350);
+      bgGradient.addColorStop(0, '#140803');
+      bgGradient.addColorStop(1, '#090401');
+      ctx.fillStyle = bgGradient;
+      ctx.fillRect(0, 0, 1100, 350);
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(80 + i * 190, 0, 60, 350);
+      }
+
+      ctx.fillStyle = '#1c0c05';
+      staticLibraryDecor.shelves.forEach(shelf => {
+        ctx.fillRect(0, shelf.y, 1100, shelf.height);
+      });
+
+      staticLibraryDecor.books.forEach(b => {
+        ctx.fillStyle = `hsla(${b.hue}, 60%, 18%, 0.55)`;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+      });
+
+      const lightGlow = ctx.createRadialGradient(550, 0, 50, 550, 0, 350);
+      lightGlow.addColorStop(0, 'rgba(184, 137, 42, 0.15)');
+      lightGlow.addColorStop(0.6, 'rgba(58, 34, 16, 0.05)');
+      lightGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = lightGlow;
+      ctx.fillRect(0, 0, 1100, 350);
+
+      for (let i = 0; i < 45; i++) {
+        const x = (i * 53) % 1100;
+        const y = (i * 37 + time * 6) % 280;
+        const twinkle = Math.sin(time * 1.2 + i) * 0.4 + 0.6;
+        ctx.fillStyle = `rgba(184, 137, 42, ${twinkle * 0.45})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      state.platforms.forEach(p => {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.fillRect(p.x + 3, p.y + 4, p.width, p.height);
+        
+        const platGradient = ctx.createLinearGradient(0, p.y, 0, p.y + p.height);
+        platGradient.addColorStop(0, '#3a1f10'); 
+        platGradient.addColorStop(1, '#1a0d06');
+        ctx.fillStyle = platGradient;
+        ctx.fillRect(p.x, p.y, p.width, p.height);
+        
+        ctx.fillStyle = '#8e681c';
+        ctx.fillRect(p.x, p.y, p.width, 2.5);
+        
+        ctx.strokeStyle = '#231208';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(p.x, p.y, p.width, p.height);
+      });
+
+      state.books.forEach((book, idx) => {
+        if (!book.collected) {
+          const float = Math.sin(time * 2.5 + idx) * 4;
+          const bookY = book.y + float;
+          
+          ctx.save();
+          ctx.translate(book.x + 10, bookY + 12);
+          
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+          ctx.fillRect(-8, 18, 16, 2);
+          
+          if (isSecretLevel) {
+            ctx.fillStyle = '#d4af37'; 
+            ctx.fillRect(-6, -8, 12, 16);
+            ctx.fillStyle = '#fff9e6'; 
+            ctx.fillRect(-4, -8, 8, 16);
+            ctx.strokeStyle = '#996515';
+            ctx.lineWidth = 0.5;
+            ctx.strokeRect(-6, -8, 12, 16);
+          } else {
+            ctx.fillStyle = '#a32a2a'; 
+            ctx.fillRect(-10, -12, 20, 24);
+            ctx.fillStyle = '#fffdf0'; 
+            ctx.fillRect(-8, -12, 16, 24);
+            
+            ctx.strokeStyle = '#a32a2a';
+            ctx.lineWidth = 0.8;
+            for (let i = 0; i < 4; i++) {
+              ctx.beginPath();
+              ctx.moveTo(-6, -6 + i * 4);
+              ctx.lineTo(6, -6 + i * 4);
+              ctx.stroke();
+            }
+          }
+          
+          ctx.restore();
+        }
+      });
+
+      if (!isSecretLevel) {
+        const c = state.computer;
+        const allBooksCollected = state.books.every(b => b.collected);
+        
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        ctx.fillRect(c.x + 3, c.y + 43, 50, 5);
+        
+        ctx.fillStyle = '#1c2833';
+        ctx.fillRect(c.x, c.y, 50, 35);
+        
+        ctx.fillStyle = allBooksCollected ? '#f39c12' : '#566573'; 
+        ctx.fillRect(c.x + 3, c.y + 3, 44, 26);
+        
+        ctx.fillStyle = '#1c2833';
+        ctx.fillRect(c.x + 18, c.y + 35, 14, 6);
+        ctx.fillRect(c.x + 10, c.y + 41, 30, 3);
+      }
+
+      // ==========================================
+      // [ممنوع اللمس!] - رسم الدودة بالكامل
+      // ==========================================
+      const p = state.player;
+      
+      for (let i = 3; i >= 0; i--) {
+        const offsetX = -i * 12 * p.direction;
+        const waveY = Math.sin(time * 5 + i * 0.5) * 3;
+        const segmentX = p.x + 20 + offsetX;
+        const segmentY = p.y + 28 + waveY;
+        
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        ctx.beginPath();
+        ctx.ellipse(segmentX, segmentY + 14, 12, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        const segmentGradient = ctx.createRadialGradient(
+          segmentX - 3, segmentY - 3, 0,
+          segmentX, segmentY, 14
+        );
+        segmentGradient.addColorStop(0, '#ffe66d');
+        segmentGradient.addColorStop(0.5, '#ffb732');
+        segmentGradient.addColorStop(1, '#ff9500');
+        
+        ctx.fillStyle = segmentGradient;
+        ctx.beginPath();
+        ctx.ellipse(segmentX, segmentY, 12, 14, Math.sin(time * 3 + i) * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.strokeStyle = '#ff4500';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(segmentX, segmentY, 10, 12, Math.sin(time * 3 + i) * 0.1, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const headX = p.x + 20;
+      const headY = p.y + 18;
+      
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      ctx.beginPath();
+      ctx.ellipse(headX, headY + 22, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      
+      const headGradient = ctx.createRadialGradient(
+        headX - 5, headY - 5, 0,
+        headX, headY, 18
+      );
+      headGradient.addColorStop(0, '#2a2a2a');
+      headGradient.addColorStop(0.6, '#0a0a0a');
+      headGradient.addColorStop(1, '#000000');
+      
+      ctx.fillStyle = headGradient;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#9945ff';
+      ctx.lineWidth = 2;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = '#9945ff';
+      ctx.beginPath();
+      ctx.arc(headX, headY, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const eyeOffset = p.direction * 5;
+      const eyePulse = Math.sin(time * 3) * 1 + 5;
+      
+      ctx.strokeStyle = '#00ff41';
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#00ff41';
+      
+      ctx.beginPath();
+      ctx.arc(headX - 7 + eyeOffset, headY - 3, eyePulse, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(headX + 7 + eyeOffset, headY - 3, eyePulse, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      ctx.fillStyle = 'rgba(0, 255, 65, 0.4)';
+      ctx.beginPath();
+      ctx.arc(headX - 7 + eyeOffset, headY - 3, eyePulse - 1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(headX + 7 + eyeOffset, headY - 3, eyePulse - 1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#00ff41';
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = '#00ff41';
+      ctx.beginPath();
+      ctx.arc(headX, headY + 2, 10, 0.2, Math.PI - 0.2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      // ==========================================
+      // [نهاية قسم الدودة]
+      // ==========================================
+
+      particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - p.size);
+        ctx.lineTo(p.x + p.size / 3, p.y - p.size / 3);
+        ctx.lineTo(p.x + p.size, p.y);
+        ctx.lineTo(p.x + p.size / 3, p.y + p.size / 3);
+        ctx.lineTo(p.x, p.y + p.size);
+        ctx.lineTo(p.x - p.size / 3, p.y + p.size / 3);
+        ctx.lineTo(p.x - p.size, p.y);
+        ctx.lineTo(p.x - p.size / 3, p.y - p.size / 3);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.restore();
+      });
+
+      if (gameWon && autoWinTimer > 120) {
+        if (Math.random() > 0.85) {
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255, 0, 85, 0.25)' : 'rgba(255, 255, 255, 0.25)';
+          ctx.fillRect(0, 0, 1100, 350);
+        }
+        ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+        for (let y = 0; y < 350; y += 4) {
+          ctx.fillRect(0, y + (time * 120) % 4, 1100, 1.5);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function resetGame() {
+      state.player = { x: 50, y: 180, vx: 0, vy: 0, jumping: false, width: 40, height: 40, direction: 1 };
+      state.time = 0;
+      score = 0;
+      gameWon = false;
+      isSecretLevel = false;
+      autoWinTimer = 0;
+      particles = [];
+      mobileInput.left = false;
+      mobileInput.right = false;
+      
+      generateNormalBooks();
+      
+      document.getElementById('scoreDisplay').textContent = `📚 0 / 8`;
+      document.getElementById('scoreDisplay').style.color = '#f39c12';
+      document.getElementById('winBadge').style.display = 'none';
+
+      document.getElementById('gameCanvas').classList.remove('glitch-active');
+      document.getElementById('page-minigame').classList.remove('quake-active');
+    }
+  </script>
+</body>
+</html>
